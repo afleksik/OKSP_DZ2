@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "volume": "large",
+    "rates": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "duration_s": 15.0,
+    "clients": 4,
+    "counts": {
+      "procedures": "20",
+      "medics": "200",
+      "medic_procedures": "400",
+      "visits": "80000",
+      "time_slots": "200000"
+    },
+    "db_size": "34 MB",
+    "code_sha256": "6736cb5474bf77898fa1eb22668cdc799a961a194f79974883404b00ad516e4e",
+    "host": {
+      "nproc": 8,
+      "loadavg": "4.13 2.85 1.21 8/1306 32001",
+      "mem": "15640860 kB",
+      "loadavg_after_large-mixed-r1": "4.35 3.05 1.33 5/1311 34096",
+      "loadavg_after_large-mixed-r2": "4.18 3.08 1.38 4/1289 35637",
+      "loadavg_after_large-mixed-r4": "4.45 3.22 1.46 3/1289 37553",
+      "loadavg_after_large-mixed-r8": "4.48 3.30 1.54 4/1299 39484",
+      "loadavg_after_large-mixed-r16": "6.33 3.79 1.74 5/1291 41414",
+      "loadavg_after_large-slots-r1": "6.26 3.95 1.83 3/1280 43206",
+      "loadavg_after_large-slots-r2": "5.31 3.88 1.86 4/1274 44586",
+      "loadavg_after_large-slots-r4": "4.63 3.81 1.87 4/1282 46167",
+      "loadavg_after_large-slots-r8": "4.98 3.94 1.96 5/1286 47917",
+      "loadavg_after_large-slots-r16": "7.15 4.50 2.18 2/1279 49395"
+    }
+  },
+  "steps": [
+    {
+      "name": "large-mixed-r1",
+      "rate": 1.0,
+      "started": 15,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 1.0,
+      "p50": 110.4,
+      "p95": 235.7,
+      "max": 235.7,
+      "api_cpu": [
+        4.3,
+        34.2
+      ],
+      "db_cpu": [
+        48.0,
+        176.2
+      ],
+      "api_mem": [
+        79.0,
+        88.2
+      ],
+      "db_mem": [
+        96.3,
+        105.6
+      ],
+      "conn_max": 4,
+      "active_max": 3,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          14,
+          2209.6
+        ],
+        [
+          "SELECT      v.id, v.patient, v.state, v.booked_at, v.revoked_at,     ts.starts_at, ts.minu",
+          13,
+          942.2
+        ],
+        [
+          "SELECT count(*) AS total FROM visits v JOIN time_slots ts ON ts.id = v.slot_id WHERE v.sta",
+          13,
+          387.1
+        ],
+        [
+          "SELECT m.id, m.full_name, m.field,        count(DISTINCT ts.id) AS slots_total,        cou",
+          9,
+          297.9
+        ],
+        [
+          "SELECT p.title, count(*) AS appointments FROM visits v JOIN procedures p ON p.id = v.proce",
+          9,
+          139.6
+        ]
+      ]
+    },
+    {
+      "name": "large-mixed-r16",
+      "rate": 16.0,
+      "started": 199,
+      "dropped": 41,
+      "failed": 0,
+      "actual_rps": 13.04,
+      "p50": 243.9,
+      "p95": 435.5,
+      "max": 512.4,
+      "api_cpu": [
+        10.7,
+        53.9
+      ],
+      "db_cpu": [
+        394.6,
+        501.0
+      ],
+      "api_mem": [
+        80.0,
+        80.5
+      ],
+      "db_mem": [
+        130.0,
+        153.0
+      ],
+      "conn_max": 9,
+      "active_max": 9,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          91,
+          28585.1
+        ],
+        [
+          "SELECT      v.id, v.patient, v.state, v.booked_at, v.revoked_at,     ts.starts_at, ts.minu",
+          68,
+          9547.0
+        ],
+        [
+          "SELECT count(*) AS total FROM visits v JOIN time_slots ts ON ts.id = v.slot_id WHERE v.sta",
+          68,
+          4678.4
+        ],
+        [
+          "SELECT m.id, m.full_name, m.field,        count(DISTINCT ts.id) AS slots_total,        cou",
+          25,
+          1270.2
+        ],
+        [
+          "SELECT v.id, v.patient, v.state, ts.starts_at, p.title FROM visits v JOIN time_slots ts ON",
+          47,
+          802.2
+        ]
+      ]
+    },
+    {
+      "name": "large-mixed-r2",
+      "rate": 2.0,
+      "started": 30,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 2.0,
+      "p50": 113.8,
+      "p95": 257.6,
+      "max": 260.8,
+      "api_cpu": [
+        3.0,
+        25.2
+      ],
+      "db_cpu": [
+        62.2,
+        173.0
+      ],
+      "api_mem": [
+        78.7,
+        79.3
+      ],
+      "db_mem": [
+        95.7,
+        109.9
+      ],
+      "conn_max": 4,
+      "active_max": 3,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          20,
+          3032.4
+        ],
+        [
+          "SELECT      v.id, v.patient, v.state, v.booked_at, v.revoked_at,     ts.starts_at, ts.minu",
+          17,
+          1175.0
+        ],
+        [
+          "SELECT count(*) AS total FROM visits v JOIN time_slots ts ON ts.id = v.slot_id WHERE v.sta",
+          17,
+          504.0
+        ],
+        [
+          "SELECT m.id, m.full_name, m.field,        count(DISTINCT ts.id) AS slots_total,        cou",
+          12,
+          347.2
+        ],
+        [
+          "SELECT count(*) AS total,        count(*) FILTER (WHERE v.state = $3) AS cancelled FROM vi",
+          12,
+          182.7
+        ]
+      ]
+    },
+    {
+      "name": "large-mixed-r4",
+      "rate": 4.0,
+      "started": 60,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 4.0,
+      "p50": 119.1,
+      "p95": 219.9,
+      "max": 288.9,
+      "api_cpu": [
+        5.3,
+        40.0
+      ],
+      "db_cpu": [
+        96.9,
+        177.1
+      ],
+      "api_mem": [
+        79.0,
+        82.8
+      ],
+      "db_mem": [
+        102.2,
+        109.0
+      ],
+      "conn_max": 4,
+      "active_max": 3,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          32,
+          5555.3
+        ],
+        [
+          "SELECT      v.id, v.patient, v.state, v.booked_at, v.revoked_at,     ts.starts_at, ts.minu",
+          26,
+          1820.6
+        ],
+        [
+          "SELECT count(*) AS total FROM visits v JOIN time_slots ts ON ts.id = v.slot_id WHERE v.sta",
+          26,
+          870.1
+        ],
+        [
+          "SELECT m.id, m.full_name, m.field,        count(DISTINCT ts.id) AS slots_total,        cou",
+          15,
+          479.3
+        ],
+        [
+          "SELECT p.title, count(*) AS appointments FROM visits v JOIN procedures p ON p.id = v.proce",
+          15,
+          247.4
+        ]
+      ]
+    },
+    {
+      "name": "large-mixed-r8",
+      "rate": 8.0,
+      "started": 120,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 8.0,
+      "p50": 125.1,
+      "p95": 265.9,
+      "max": 361.5,
+      "api_cpu": [
+        6.8,
+        35.8
+      ],
+      "db_cpu": [
+        178.0,
+        300.3
+      ],
+      "api_mem": [
+        79.2,
+        80.1
+      ],
+      "db_mem": [
+        107.0,
+        119.5
+      ],
+      "conn_max": 6,
+      "active_max": 5,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          53,
+          9394.8
+        ],
+        [
+          "SELECT      v.id, v.patient, v.state, v.booked_at, v.revoked_at,     ts.starts_at, ts.minu",
+          51,
+          3757.0
+        ],
+        [
+          "SELECT count(*) AS total FROM visits v JOIN time_slots ts ON ts.id = v.slot_id WHERE v.sta",
+          51,
+          1817.2
+        ],
+        [
+          "SELECT m.id, m.full_name, m.field,        count(DISTINCT ts.id) AS slots_total,        cou",
+          20,
+          610.0
+        ],
+        [
+          "SELECT count(*) AS total,        count(*) FILTER (WHERE v.state = $3) AS cancelled FROM vi",
+          20,
+          330.4
+        ]
+      ]
+    },
+    {
+      "name": "large-slots-r1",
+      "rate": 1.0,
+      "started": 15,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 1.0,
+      "p50": 153.9,
+      "p95": 216.3,
+      "max": 216.3,
+      "api_cpu": [
+        3.1,
+        29.0
+      ],
+      "db_cpu": [
+        48.3,
+        173.4
+      ],
+      "api_mem": [
+        80.5,
+        92.0
+      ],
+      "db_mem": [
+        99.9,
+        110.5
+      ],
+      "conn_max": 5,
+      "active_max": 1,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          23,
+          3625.9
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures ORDER BY title",
+          23,
+          1.1
+        ],
+        [
+          "SELECT id, login, pass_hash, role, title FROM accounts WHERE login = $1",
+          27,
+          0.8
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures WHERE id = $1",
+          23,
+          0.2
+        ],
+        [
+          "ROLLBACK",
+          29,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "large-slots-r16",
+      "rate": 16.0,
+      "started": 148,
+      "dropped": 92,
+      "failed": 0,
+      "actual_rps": 9.76,
+      "p50": 362.6,
+      "p95": 453.7,
+      "max": 508.6,
+      "api_cpu": [
+        10.2,
+        45.9
+      ],
+      "db_cpu": [
+        506.8,
+        621.4
+      ],
+      "api_mem": [
+        81.4,
+        92.6
+      ],
+      "db_mem": [
+        137.4,
+        145.4
+      ],
+      "conn_max": 9,
+      "active_max": 9,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          156,
+          53482.5
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures ORDER BY title",
+          156,
+          9.1
+        ],
+        [
+          "SELECT id, login, pass_hash, role, title FROM accounts WHERE login = $1",
+          160,
+          6.2
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures WHERE id = $1",
+          156,
+          1.6
+        ],
+        [
+          "ROLLBACK",
+          161,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "large-slots-r2",
+      "rate": 2.0,
+      "started": 30,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 2.0,
+      "p50": 131.5,
+      "p95": 161.9,
+      "max": 224.9,
+      "api_cpu": [
+        4.0,
+        37.1
+      ],
+      "db_cpu": [
+        62.6,
+        191.6
+      ],
+      "api_mem": [
+        79.8,
+        80.2
+      ],
+      "db_mem": [
+        100.8,
+        110.6
+      ],
+      "conn_max": 6,
+      "active_max": 3,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          38,
+          5478.1
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures ORDER BY title",
+          38,
+          2.2
+        ],
+        [
+          "SELECT id, login, pass_hash, role, title FROM accounts WHERE login = $1",
+          42,
+          0.7
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures WHERE id = $1",
+          38,
+          0.4
+        ],
+        [
+          "BEGIN",
+          44,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "large-slots-r4",
+      "rate": 4.0,
+      "started": 60,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 4.0,
+      "p50": 153.3,
+      "p95": 228.8,
+      "max": 241.5,
+      "api_cpu": [
+        4.6,
+        39.7
+      ],
+      "db_cpu": [
+        130.8,
+        174.6
+      ],
+      "api_mem": [
+        79.8,
+        80.7
+      ],
+      "db_mem": [
+        110.7,
+        111.2
+      ],
+      "conn_max": 6,
+      "active_max": 3,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          68,
+          10456.2
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures ORDER BY title",
+          68,
+          3.3
+        ],
+        [
+          "SELECT id, login, pass_hash, role, title FROM accounts WHERE login = $1",
+          72,
+          1.1
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures WHERE id = $1",
+          68,
+          0.5
+        ],
+        [
+          "ROLLBACK",
+          74,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "large-slots-r8",
+      "rate": 8.0,
+      "started": 120,
+      "dropped": 0,
+      "failed": 0,
+      "actual_rps": 7.97,
+      "p50": 291.9,
+      "p95": 393.0,
+      "max": 451.9,
+      "api_cpu": [
+        8.8,
+        58.5
+      ],
+      "db_cpu": [
+        361.5,
+        459.8
+      ],
+      "api_mem": [
+        80.1,
+        80.8
+      ],
+      "db_mem": [
+        121.8,
+        130.3
+      ],
+      "conn_max": 7,
+      "active_max": 6,
+      "sql_top": [
+        [
+          "SELECT ts.id, ts.starts_at, ts.minutes,        m.id AS medic_id, m.full_name, m.field, m.o",
+          128,
+          34906.8
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures ORDER BY title",
+          128,
+          7.6
+        ],
+        [
+          "SELECT id, login, pass_hash, role, title FROM accounts WHERE login = $1",
+          132,
+          2.9
+        ],
+        [
+          "SELECT id, title, field, minutes, price_rub FROM procedures WHERE id = $1",
+          128,
+          1.3
+        ],
+        [
+          "ROLLBACK",
+          133,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

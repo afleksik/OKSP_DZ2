@@ -1,0 +1,117 @@
+SET
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7769.39..7771.69 rows=20 width=143) (actual time=46.671..49.614 rows=20 loops=1)
+   Buffers: shared hit=2587
+   ->  Gather Merge  (cost=7769.39..12442.64 rows=40637 width=143) (actual time=46.669..49.610 rows=20 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=2587
+         ->  Sort  (cost=6769.38..6870.97 rows=40637 width=143) (actual time=44.831..44.834 rows=15 loops=2)
+               Sort Key: ts.starts_at DESC, v.id DESC
+               Sort Method: top-N heapsort  Memory: 35kB
+               Buffers: shared hit=2587
+               Worker 0:  Sort Method: top-N heapsort  Memory: 35kB
+               ->  Hash Join  (cost=2265.15..5688.04 rows=40637 width=143) (actual time=12.811..39.091 rows=34429 loops=2)
+                     Hash Cond: (v.procedure_id = p.id)
+                     Buffers: shared hit=2543
+                     ->  Hash Join  (cost=2263.70..5557.32 rows=40637 width=100) (actual time=12.715..35.429 rows=34429 loops=2)
+                           Hash Cond: (v.medic_id = m.id)
+                           Buffers: shared hit=2494
+                           ->  Parallel Hash Join  (cost=2256.20..5440.88 rows=40637 width=76) (actual time=12.658..31.823 rows=34429 loops=2)
+                                 Hash Cond: (ts.id = v.slot_id)
+                                 Buffers: shared hit=2488
+                                 ->  Parallel Seq Scan on time_slots ts  (cost=0.00..2504.47 rows=117647 width=12) (actual time=0.006..4.183 rows=100000 loops=2)
+                                       Buffers: shared hit=1328
+                                 ->  Parallel Hash  (cost=1748.24..1748.24 rows=40637 width=72) (actual time=12.276..12.276 rows=34429 loops=2)
+                                       Buckets: 131072  Batches: 1  Memory Usage: 8320kB
+                                       Buffers: shared hit=1160
+                                       ->  Parallel Seq Scan on visits v  (cost=0.00..1748.24 rows=40637 width=72) (actual time=0.007..4.560 rows=34429 loops=2)
+                                             Filter: (state = 'booked'::text)
+                                             Rows Removed by Filter: 5571
+                                             Buffers: shared hit=1160
+                           ->  Hash  (cost=5.00..5.00 rows=200 width=32) (actual time=0.046..0.046 rows=200 loops=2)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                                 Buffers: shared hit=6
+                                 ->  Seq Scan on medics m  (cost=0.00..5.00 rows=200 width=32) (actual time=0.005..0.018 rows=200 loops=2)
+                                       Buffers: shared hit=6
+                     ->  Hash  (cost=1.20..1.20 rows=20 width=51) (actual time=0.017..0.017 rows=20 loops=2)
+                           Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                           Buffers: shared hit=2
+                           ->  Seq Scan on procedures p  (cost=0.00..1.20 rows=20 width=51) (actual time=0.009..0.010 rows=20 loops=2)
+                                 Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=226
+ Planning Time: 1.289 ms
+ Execution Time: 49.748 ms
+(43 rows)
+
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=6542.59..6542.60 rows=1 width=8) (actual time=27.426..29.389 rows=1 loops=1)
+   Buffers: shared hit=2549
+   ->  Gather  (cost=6542.48..6542.59 rows=1 width=8) (actual time=27.197..29.383 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=2549
+         ->  Partial Aggregate  (cost=5542.48..5542.49 rows=1 width=8) (actual time=25.606..25.609 rows=1 loops=2)
+               Buffers: shared hit=2549
+               ->  Parallel Hash Join  (cost=2256.20..5440.88 rows=40637 width=0) (actual time=8.606..24.369 rows=34429 loops=2)
+                     Hash Cond: (ts.id = v.slot_id)
+                     Buffers: shared hit=2549
+                     ->  Parallel Seq Scan on time_slots ts  (cost=0.00..2504.47 rows=117647 width=4) (actual time=0.003..4.102 rows=100000 loops=2)
+                           Buffers: shared hit=1328
+                     ->  Parallel Hash  (cost=1748.24..1748.24 rows=40637 width=4) (actual time=8.129..8.129 rows=34429 loops=2)
+                           Buckets: 131072  Batches: 1  Memory Usage: 3744kB
+                           Buffers: shared hit=1160
+                           ->  Parallel Seq Scan on visits v  (cost=0.00..1748.24 rows=40637 width=4) (actual time=0.007..3.961 rows=34429 loops=2)
+                                 Filter: (state = 'booked'::text)
+                                 Rows Removed by Filter: 5571
+                                 Buffers: shared hit=1160
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.181 ms
+ Execution Time: 29.428 ms
+(24 rows)
+
+                                                                                          QUERY PLAN                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7746.20..7746.32 rows=50 width=48) (actual time=27.405..27.415 rows=50 loops=1)
+   Buffers: shared hit=2494
+   ->  Sort  (cost=7746.20..7746.70 rows=200 width=48) (actual time=27.401..27.407 rows=50 loops=1)
+         Sort Key: (count(v.id) FILTER (WHERE (v.state = 'booked'::text))) DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=2494
+         ->  GroupAggregate  (cost=7577.00..7739.55 rows=200 width=48) (actual time=25.953..27.346 rows=200 loops=1)
+               Group Key: m.id
+               Buffers: shared hit=2491
+               ->  Sort  (cost=7577.00..7609.11 rows=12844 width=47) (actual time=25.938..26.346 rows=12890 loops=1)
+                     Sort Key: m.id, ts.id
+                     Sort Method: quicksort  Memory: 1199kB
+                     Buffers: shared hit=2491
+                     ->  Hash Right Join  (cost=4496.05..6700.48 rows=12844 width=47) (actual time=9.159..20.797 rows=12890 loops=1)
+                           Hash Cond: (ts.medic_id = m.id)
+                           Buffers: shared hit=2491
+                           ->  Hash Right Join  (cost=4488.55..6658.55 rows=12844 width=19) (actual time=9.109..19.334 rows=12890 loops=1)
+                                 Hash Cond: (v.slot_id = ts.id)
+                                 Buffers: shared hit=2488
+                                 ->  Seq Scan on visits v  (cost=0.00..1960.00 rows=80000 width=15) (actual time=0.004..3.273 rows=80000 loops=1)
+                                       Buffers: shared hit=1160
+                                 ->  Hash  (cost=4328.00..4328.00 rows=12844 width=8) (actual time=9.060..9.061 rows=12890 loops=1)
+                                       Buckets: 16384  Batches: 1  Memory Usage: 632kB
+                                       Buffers: shared hit=1328
+                                       ->  Seq Scan on time_slots ts  (cost=0.00..4328.00 rows=12844 width=8) (actual time=0.027..7.581 rows=12890 loops=1)
+                                             Filter: ((starts_at >= '2026-11-06 00:00:00+03'::timestamp with time zone) AND (starts_at < '2026-12-07 00:00:00+03'::timestamp with time zone))
+                                             Rows Removed by Filter: 187110
+                                             Buffers: shared hit=1328
+                           ->  Hash  (cost=5.00..5.00 rows=200 width=32) (actual time=0.044..0.045 rows=200 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                                 Buffers: shared hit=3
+                                 ->  Seq Scan on medics m  (cost=0.00..5.00 rows=200 width=32) (actual time=0.005..0.018 rows=200 loops=1)
+                                       Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=38
+ Planning Time: 0.428 ms
+ Execution Time: 27.625 ms
+(37 rows)
+
